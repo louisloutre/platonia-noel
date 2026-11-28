@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Platonia Games — ads de Noël</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: candidate's working memo, confident, concrete, playful like the brand
+   IDEA: a games table on Christmas night: boxes, cards, phones showing the ads
+   PICTURE: three phones playing the vertical ads on a yellow tabletop band
+   COLOUR and TYPE: Platonia yellow field, ink brown-black, red + blue accents from the propeller cap; Rubik heavy + Inter
+   LAYOUT: hero band with phones, teardown figures, three concept "cards", test plan table, footer cost line */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15120f);--ink:light-dark(#1d1a17,#f4efe8);--mute:light-dark(#5d564e,#b9b0a5);--line:light-dark(#e8e2d9,#2e2925);--card:light-dark(#faf7f2,#1e1a16);--y:#ffc928;--r:#e63b2e;--b:#1f5bd8;--g:#1f9d55}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Rubik,system-ui,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5.2vw,56px);font-weight:800}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:800;margin-bottom:14px}
+h3{font-size:22px;font-weight:700}
+p{margin:0 0 12px;max-width:68ch}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--y);color:#1d1a17}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero .by{font-weight:600;margin-top:16px;font-size:15px}
+.hero .lead{font-size:18px;margin-top:16px}
+.phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.6vw,18px)}
+.phone{background:#1d1a17;border-radius:26px;padding:7px;box-shadow:0 18px 40px rgba(60,40,0,.28)}
+.phone:nth-child(2){transform:translateY(-14px)}
+.phone video{display:block;width:100%;aspect-ratio:9/16;border-radius:20px;background:#000;object-fit:cover}
+.phone figcaption{color:#fff;font:600 13px/1.3 Inter,sans-serif;text-align:center;padding:8px 4px 4px}
+.sound{margin-top:14px;font:600 15px Inter,sans-serif;background:#1d1a17;color:#fff;border:0;border-radius:999px;padding:12px 18px;min-height:44px;cursor:pointer}
+.sound:focus-visible,.copy:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:22px 0 26px}
+.fig{border-top:4px solid var(--ink);padding-top:10px}
+.fig b{display:block;font:800 clamp(30px,3.6vw,42px)/1 Rubik,sans-serif}
+.fig span{font-size:14px;color:var(--mute)}
+.fig.hot{border-color:var(--r)}.fig.hot b{color:var(--r)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:14px}
+.gaps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:26px}
+.gap{background:var(--card);border-radius:14px;padding:18px}
+.gap h3{font-size:19px;margin-bottom:6px}
+.concept{border-top:1px solid var(--line)}
+.chead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;margin-bottom:20px}
+.tag{font:800 15px Rubik,sans-serif;color:#fff;border-radius:10px;padding:8px 12px;white-space:nowrap}
+.grid3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.62fr);gap:16px;align-items:start}
+.grid3 img{width:100%;display:block;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+.grid3 video{width:100%;display:block;border-radius:12px;aspect-ratio:9/16;object-fit:cover;background:#000}
+.cap{font-size:13px;color:var(--mute);margin-top:6px}
+.copybox{margin-top:20px;background:var(--card);border-radius:14px;padding:18px;position:relative}
+.copybox pre{white-space:pre-wrap;font:15px/1.55 Inter,sans-serif;margin:0;max-width:68ch}
+.copybox .k{font-weight:600;font-size:13px;color:var(--mute);margin-bottom:6px}
+.copy{position:absolute;top:12px;right:12px;font:600 14px Inter,sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:10px 14px;min-height:44px;cursor:pointer}
+.why{border-left:4px solid var(--y);padding-left:14px;margin-top:4px}
+.plan td:first-child{font-weight:600;white-space:nowrap}
+.note{font-size:14px;color:var(--mute)}
+.foot{background:#1d1a17;color:#f4efe8}
+.foot p{max-width:80ch}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.grid3 .vid{grid-column:span 2;max-width:280px}}
+@media(max-width:600px){.gaps{grid-template-columns:minmax(0,1fr)}.chead{grid-template-columns:minmax(0,1fr)}.grid3{grid-template-columns:minmax(0,1fr)}.grid3 .vid{grid-column:auto;max-width:none}.phone figcaption{font-size:11px}.copy{position:static;margin-top:12px}
+table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){.phone:nth-child(2){transform:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <h1>Platonia n'a pas encore d'ads de Noël. Voici les miennes.</h1>
+      <p class="lead">J'ai décortiqué les ads Meta qui tournent en ce moment, repéré ce qui manque à 4 semaines du pic, puis produit 3 concepts prêts à tester : 6 statiques et 3 vidéos verticales, faits à l'IA en une soirée.</p>
+      <p class="by">Louis Loutre · candidature Head of Growth · 28 novembre 2026</p>
+    </div>
+    <div>
+      <div class="phones">
+        <figure class="phone" style="margin:0"><video src="media/v1.mp4" poster="media/p1.jpg" autoplay muted loop playsinline></video><figcaption>Cancre</figcaption></figure>
+        <figure class="phone" style="margin:0"><video src="media/v2.mp4" poster="media/p2.jpg" autoplay muted loop playsinline></video><figcaption>Le Plus Proche Gagne</figcaption></figure>
+        <figure class="phone" style="margin:0"><video src="media/v3.mp4" poster="media/p3.jpg" autoplay muted loop playsinline></video><figcaption>Blingo</figcaption></figure>
+      </div>
+      <button class="sound" id="sound" type="button">Activer le son</button>
+    </div>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Ce qui tourne aujourd'hui</h2>
+    <p>Relevé dans la bibliothèque publicitaire Meta (France, ads actives, recherche « platonia games ») le 28 novembre 2026.</p>
+    <div class="figs">
+      <div class="fig"><b>~120</b><span>ads actives remontées</span></div>
+      <div class="fig"><b>15+</b><span>vidéos Blingo sur un seul et même texte</span></div>
+      <div class="fig"><b>20 nov.</b><span>grosse vague avant le Black Friday</span></div>
+      <div class="fig hot"><b>0</b><span>ad avec un angle Noël ou cadeau</span></div>
+    </div>
+    <table class="stack">
+      <thead><tr><th>Jeu</th><th>Hook actuel</th><th>Format</th><th>Destination</th></tr></thead>
+      <tbody>
+        <tr><td>Blingo</td><td>« LE jeu qui met tout le monde d'accord », Grand Prix du Jouet 2026, moins de 20 €</td><td>UGC : mains qui déballent, face caméra, 16 à 35 s</td><td>Site, puis retargeting « Blingo vous a tapé dans l'œil ? »</td></tr>
+        <tr><td>Cancre</td><td>Débat d'entrée : « Raclette, fondue ou tartiflette ? »</td><td>Statique « 1 minute de règles, une soirée entière de débats » + vidéo</td><td>Site, puis « Tu hésites encore ? »</td></tr>
+        <tr><td>Le Plus Proche Gagne</td><td>Question chrono : « L'inclinaison de la tour de Pise ? Tu as 10 secondes »</td><td>Vidéo, de 29 s à 1 min 49</td><td>Site, puis « Commande-le sur Amazon »</td></tr>
+        <tr><td>Dossiers Criminels</td><td>« Un passager disparaît… Accident ou meurtre ? », -10 % Black Friday</td><td>Page à part, visuels statiques</td><td>Amazon</td></tr>
+      </tbody>
+    </table>
+    <div class="gaps">
+      <div class="gap"><h3>1. Pas de Noël</h3><p>Aucun « cadeau », « sous le sapin » ni date limite de livraison, alors que c'est la période où un jeu de société s'achète pour quelqu'un d'autre.</p></div>
+      <div class="gap"><h3>2. La meilleure promesse dort</h3><p>« Des jeux qui plaisent même à ceux qui n'aiment pas jouer » n'apparaît que dans la description de la page. C'est le hook cadeau parfait.</p></div>
+      <div class="gap"><h3>3. Un seul angle par jeu</h3><p>Les textes ne bougent pas, seules les vidéos varient. On teste des montages, pas des angles (cible, promesse, situation).</p></div>
+      <div class="gap"><h3>4. Rien du jeu mobile</h3><p>Les codes des pubs de jeux mobiles (niveaux, progression, défi) sont absents, alors que la cible ado / famille les connaît par cœur.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band concept" id="ads">
+  <div class="wrap">
+    <div class="chead"><span class="tag" style="background:#d9a400;color:#1d1a17">Concept 1 · Cancre</span><div><h3>Le cadeau pour celui qui « n'aime pas jouer »</h3><p class="why">Angle cadeau ciblé sur une personne précise (le tonton, le papa). On transforme leur promesse de marque en raison d'acheter, et le prix (17,99 €) en fait un cadeau facile.</p></div></div>
+    <div class="grid3">
+      <div><img src="media/s1.jpg" alt="Boîte Cancre emballée sous le sapin avec une étiquette Pour Tonton" loading="lazy"><div class="cap">Statique 4:5 · feed</div></div>
+      <div><img src="media/s2.jpg" alt="Liste de cadeaux dans l'app Notes, Papa barré puis Cancre coché" loading="lazy"><div class="cap">Statique 4:5 · format natif « Notes »</div></div>
+      <div class="vid"><video src="media/v1.mp4" poster="media/p1.jpg" controls muted loop playsinline preload="none"></video><div class="cap">Vidéo 9:16 · 8 s · hook « Moi, je joue pas »</div></div>
+    </div>
+    <div class="copybox"><div class="k">Texte principal</div><pre>Il dit qu'il déteste les jeux de société. 🙄
+Cancre, c'est le jeu où il suffit de répondre comme la majorité. Règles comprises en 30 secondes, débat garanti à chaque question.
+Résultat : c'est lui qui réclame la revanche.
+
+🎁 Le cadeau pour ceux qui n'aiment pas jouer
+👥 De 2 à 8 joueurs · 🎂 Dès 10 ans</pre><button class="copy" type="button">Copier</button></div>
+  </div>
+</section>
+
+<section class="band concept">
+  <div class="wrap">
+    <div class="chead"><span class="tag" style="background:var(--r)">Concept 2 · Le Plus Proche Gagne</span><div><h3>Réveillon à 14</h3><p class="why">C'est le seul jeu du catalogue qui fait jouer toute la tablée (jusqu'à 20). On vend la solution au problème de Noël : occuper tout le monde, de Mamie au neveu.</p></div></div>
+    <div class="grid3">
+      <div><img src="media/s3.jpg" alt="Table de Noël vue du dessus avec 14 personnes et la boîte Le Plus Proche Gagne" loading="lazy"><div class="cap">Statique 4:5 · feed</div></div>
+      <div><img src="media/s4.jpg" alt="Mamie contre le neveu, ardoises 300 et 1000" loading="lazy"><div class="cap">Statique 4:5 · duel</div></div>
+      <div class="vid"><video src="media/v2.mp4" poster="media/p2.jpg" controls muted loop playsinline preload="none"></video><div class="cap">Vidéo 9:16 · 8 s · le neveu gagne la médaille</div></div>
+    </div>
+    <div class="copybox"><div class="k">Texte principal</div><pre>Réveillon à 14 ? Il vous faut un jeu où tout le monde joue. 🏅
+Dans Le Plus Proche Gagne, toutes les réponses sont des nombres. Pas besoin de savoir : il suffit d'être le plus proche. Alors Mamie peut battre le neveu… ou l'inverse.
+
+👥 De 2 à 20 joueurs · ❓ 1 400 questions · 🎂 Dès 10 ans
+🏆 Grand Prix du Jouet 2025</pre><button class="copy" type="button">Copier</button></div>
+  </div>
+</section>
+
+<section class="band concept">
+  <div class="wrap">
+    <div class="chead"><span class="tag" style="background:var(--g)">Concept 3 · Blingo</span><div><h3>Le meilleur jeu mobile de Noël n'a pas d'écran</h3><p class="why">On emprunte les codes des pubs de jeux mobiles (niveaux, progression, bouton « Jouer ») pour arrêter le scroll, puis on retourne l'argument : zéro écran au réveillon.</p></div></div>
+    <div class="grid3">
+      <div><img src="media/s5.jpg" alt="Écran de sélection de niveaux façon jeu mobile, Niveau 1 Papi, Niveau 99 l'ado" loading="lazy"><div class="cap">Statique 4:5 · faux écran de jeu</div></div>
+      <div><img src="media/s6.jpg" alt="Fiche façon App Store pour Blingo avec le bouton Sous le sapin" loading="lazy"><div class="cap">Statique 4:5 · fiche « App Store »</div></div>
+      <div class="vid"><video src="media/v3.mp4" poster="media/p3.jpg" controls muted loop playsinline preload="none"></video><div class="cap">Vidéo 9:16 · 8 s · Papi bat l'ado</div></div>
+    </div>
+    <div class="copybox"><div class="k">Texte principal</div><pre>NIVEAU 1 : Papi 👴
+NIVEAU 99 : l'ado 😎
+Devinez qui a gagné. 💎
+
+Blingo, c'est une chasse aux diamants qui fait lâcher les téléphones à toute la famille. Zéro écran, zéro téléchargement, juste « allez, une dernière ».
+
+🏆 Grand Prix du Jouet 2026 · 💸 Moins de 20 €
+👥 De 3 à 8 joueurs · 🎂 Dès 8 ans</pre><button class="copy" type="button">Copier</button></div>
+  </div>
+</section>
+
+<section class="band" style="background:var(--card)">
+  <div class="wrap">
+    <h2>Comment je les testerais</h2>
+    <p>Les seuils sont des points de départ, à recaler sur l'historique des comptes dès la première semaine.</p>
+    <table class="stack plan">
+      <thead><tr><th>Étape</th><th>Ce que je fais</th><th>Règle de décision</th></tr></thead>
+      <tbody>
+        <tr><td>Structure</td><td>Une campagne de test créa par jeu sur Meta (et la même chose en Spark Ads sur TikTok), une ad par angle, budget égal. Les gagnants montent dans la campagne de scaling existante.</td><td>Pas plus de 3 angles neufs par jeu et par semaine, pour lire des résultats propres.</td></tr>
+        <tr><td>Couper</td><td>Lecture à J+2 / J+3, une fois quelques milliers d'impressions passées.</td><td>Hook rate (vues 3 s / impressions) nettement sous la moyenne du compte, ou CTR lien faible : on coupe.</td></tr>
+        <tr><td>Itérer</td><td>Un angle qui accroche mais convertit mal garde son hook, on change la suite : preuve, offre, landing.</td><td>Hook rate bon mais CPA au-dessus de la cible : 3 nouvelles déclinaisons du même hook.</td></tr>
+        <tr><td>Scaler</td><td>Le gagnant passe en scaling et devient la base de 5 à 10 variantes produites à l'IA (formats, accroches, personnages).</td><td>CPA sous la cible pendant 3 jours : +20 % de budget par jour tant que ça tient.</td></tr>
+        <tr><td>Mesurer Amazon</td><td>Tags Amazon Attribution sur les ads qui renvoient vers Amazon, et suivi du ratio dépense pub / ventes totales (D2C + Amazon) par jeu.</td><td>Une créa qui vend peu en D2C mais fait monter Amazon n'est pas coupée trop vite.</td></tr>
+        <tr><td>Noël</td><td>Ajouter la date limite de livraison avant Noël dans les textes et les visuels dès qu'on la connaît, puis basculer sur « carte cadeau » ou « dispo en magasin » après.</td><td>Les ads « livré avant Noël » s'arrêtent le jour J de la date limite.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer class="band foot">
+  <div class="wrap">
+    <h3 style="margin-bottom:10px">Ce que ça a coûté</h3>
+    <p>Une soirée et environ 30 crédits Higgsfield : 9 images générées avec GPT Image à partir des vraies photos des boîtes, 3 vidéos animées avec Seedance 2.0 Mini (le modèle le moins cher qui tienne la route), sous-titres et cartes de fin montés automatiquement. C'est exactement le flux que je mettrais en place chez Platonia : plus de variantes, plus vite, pour moins cher.</p>
+    <p class="note" style="color:#b9b0a5">Visuels non officiels, produits pour cette candidature. Les infos produit (prix, joueurs, âges, Grand Prix du Jouet, note) viennent du site et des ads Platonia.</p>
+  </div>
+</footer>
+
+<script>{
+const vids=[...document.querySelectorAll('.phones video')];
+const btn=document.getElementById('sound');
+btn.addEventListener('click',()=>{const on=vids[0].muted;vids.forEach((v,i)=>{v.muted=!on||i!==0;});if(on){vids[0].currentTime=0;vids[0].play().catch(()=>{});}btn.textContent=on?'Couper le son':'Activer le son';});
+for(const b of document.querySelectorAll('.copy')){b.addEventListener('click',async()=>{const t=b.parentElement.querySelector('pre').textContent;try{await navigator.clipboard.writeText(t);b.textContent='Copié';}catch(e){b.textContent='Sélectionne le texte';}setTimeout(()=>b.textContent='Copier',1800);});}
+}</script>
+</body>
+</html>
